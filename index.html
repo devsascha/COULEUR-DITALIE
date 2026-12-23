@@ -152,6 +152,7 @@
   .plat { font-weight: 800; font-size: 1rem; }
   .desc { font-size: .84rem; color: var(--encre-douce); margin-top: 1px; }
   .prix { font-weight: 900; white-space: nowrap; text-align: right; color: var(--rouge-fonce); font-variant-numeric: tabular-nums; }
+  .prix.a-demander { font-size: .8rem; font-weight: 700; color: var(--encre-douce); }
   .prix-multi { display: flex; gap: 12px; justify-content: flex-end; }
   .prix-multi small { font-weight: 700; color: var(--encre-douce); margin-right: 4px; }
 
@@ -189,6 +190,29 @@
   footer p { margin: 8px 0; font-size: .9rem; }
   footer a { color: #fff; font-weight: 800; }
   footer .mention { opacity: .6; font-size: .78rem; margin-top: 16px; }
+
+  .bloc-allergenes { margin-top: 18px; padding-bottom: 20px; }
+  .bloc-allergenes p { margin: 8px 0 14px; font-weight: 600; }
+  .bouton-allergenes { display: inline-block; padding: 12px 20px; border-radius: 12px; background: var(--rouge); color: #fff; font-weight: 800; text-decoration: none; text-align: center; }
+  @media (max-width: 639px) { .bouton-allergenes { display: block; } }
+
+  /* ============ TÉLÉPHONE ============ */
+  .categories { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 639px) {
+    .cat-tete { flex-wrap: nowrap; }
+    .cat-tete h2 { font-size: 2.1rem; }
+    .cat-tete:has(.filtre) { flex-wrap: wrap; }
+  }
+  @media (max-width: 379px) {
+    .onglet { font-size: .88rem; letter-spacing: .02em; gap: 6px; white-space: nowrap; }
+    .categorie { padding: 16px 14px 8px; }
+    .cat-tete h2 { font-size: 1.8rem; }
+    .pizza, .entete-tailles { grid-template-columns: minmax(0, 1fr) repeat(var(--n), 2.7rem); gap: 2px 6px; }
+    .pizza .plat { font-size: 1.05rem; overflow-wrap: break-word; }
+    .pizza .prix { font-size: .92rem; }
+    .entete-tailles { font-size: .6rem; }
+    .entete-tailles .t { font-size: .84rem; }
+  }
 
   /* ============ TABLETTE / ORDINATEUR ============ */
   @media (min-width: 640px) {
@@ -245,6 +269,11 @@
 <main>
   <section class="panneau" id="panneau-emporter" role="tabpanel" aria-labelledby="onglet-emporter"></section>
   <section class="panneau" id="panneau-surPlace" role="tabpanel" aria-labelledby="onglet-surPlace"></section>
+  <section class="categorie bloc-allergenes" aria-labelledby="titre-allergenes">
+    <div class="cat-tete"><span class="emoji" aria-hidden="true">⚠️</span><h2 id="titre-allergenes">Allergènes</h2></div>
+    <p>Consultez les allergènes de chaque plat, sur place et à emporter.</p>
+    <a class="bouton-allergenes" href="allergenes.html">Voir la liste des allergènes</a>
+  </section>
 </main>
 
 <footer id="pied"></footer>
@@ -345,7 +374,7 @@
         return '<span><small>' + esc(k) + '</small>' + euros(p.prix[k]) + '</span>';
       }).join("") + '</div>';
     } else {
-      prix = '<div class="prix">' + euros(p.prix) + '</div>';
+      prix = p.prix == null ? '<div class="prix a-demander">Prix à demander</div>' : '<div class="prix">' + euros(p.prix) + '</div>';
     }
     return '<div class="ligne" data-cle="' + esc(cle) + '">' + texte + prix + '</div>';
   }
